@@ -262,6 +262,16 @@ function showConversation(idx) {
       +renderBlocks(m.blocks)+'<div class="msg-time">'+formatFullTime(m.timestamp)+'</div></div>';
   }
   document.getElementById('chat-content').innerHTML='<div class="chat-container">'+html+'</div>';
+  var chatEl=document.getElementById('chat-content');
+  chatEl.onclick=function(e){
+    var el=e.target;
+    while(el&&el!==chatEl){
+      if(el.classList.contains('thinking-block')||el.classList.contains('tool-block')||el.classList.contains('tool-result-block')){
+        el.classList.toggle('expanded');return;
+      }
+      el=el.parentElement;
+    }
+  };
 }
 
 function toggleAll() { var els=document.querySelectorAll('.thinking-block,.tool-block,.tool-result-block'); for(var i=0;i<els.length;i++){els[i].classList.toggle('expanded');} }
